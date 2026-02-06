@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Visualizer Canvas -->
+    <canvas id="visualizer"></canvas>
+
+    <!-- Control Panel (Hidden by default, shown on hover) -->
+    <div id="controlPanel" class="control-panel">
+        <div class="panel-header">
+            <h2>🎵 Music Visualizer</h2>
+            <button id="closePanel" class="icon-btn" title="Hide Panel">✕</button>
+        </div>
+
+        <div class="panel-content">
+            <!-- Visualization Mode -->
+            <div class="control-group">
+                <label>Visualization Mode</label>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="bars">Bars</button>
+                    <button class="mode-btn" data-mode="circular">Circular</button>
+                    <button class="mode-btn" data-mode="waveform">Wave</button>
+                    <button class="mode-btn" data-mode="particles">Particles</button>
+                </div>
+            </div>
+
+            <!-- Color Scheme -->
+            <div class="control-group">
+                <label>Color Scheme</label>
+                <div class="color-presets">
+                    <button class="color-preset active" data-colors='["#ff006e", "#8338ec", "#3a86ff"]'
+                        style="background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff)"></button>
+                    <button class="color-preset" data-colors='["#06ffa5", "#00d9ff", "#7b2cbf"]'
+                        style="background: linear-gradient(90deg, #06ffa5, #00d9ff, #7b2cbf)"></button>
+                    <button class="color-preset" data-colors='["#ff9e00", "#ff006e", "#8338ec"]'
+                        style="background: linear-gradient(90deg, #ff9e00, #ff006e, #8338ec)"></button>
+                    <button class="color-preset" data-colors='["#00f5ff", "#00ff87", "#7fff00"]'
+                        style="background: linear-gradient(90deg, #00f5ff, #00ff87, #7fff00)"></button>
+                    <button class="color-preset" data-colors='["#ff0080", "#ff8c00", "#ffd700"]'
+                        style="background: linear-gradient(90deg, #ff0080, #ff8c00, #ffd700)"></button>
+                </div>
+            </div>
+
+            <!-- Sensitivity -->
+            <div class="control-group">
+                <label>Sensitivity: <span id="sensitivityValue">100</span>%</label>
+                <input type="range" id="sensitivity" min="50" max="200" value="100" class="slider">
+            </div>
+
+            <!-- Smoothing -->
+            <div class="control-group">
+                <label>Smoothing: <span id="smoothingValue">0.8</span></label>
+                <input type="range" id="smoothing" min="0" max="100" value="80" class="slider">
+            </div>
+
+            <!-- Bar Count (for bars mode) -->
+            <div class="control-group" id="barCountGroup">
+                <label>Bar Count: <span id="barCountValue">64</span></label>
+                <input type="range" id="barCount" min="16" max="128" value="64" step="8" class="slider">
+            </div>
+
+            <!-- Window Opacity -->
+            <div class="control-group">
+                <label>Opacity: <span id="opacityValue">90</span>%</label>
+                <input type="range" id="opacity" min="10" max="100" value="90" class="slider">
+            </div>
+
+
+            <!-- Window Size -->
+            <div class="control-group">
+                <label>Window Size</label>
+                <div class="size-controls">
+                    <div class="size-input-group">
+                        <label class="size-label">Width: <span id="widthValue">800</span>px</label>
+                        <input type="range" id="windowWidth" min="200" max="1600" value="800" step="10" class="slider">
+                    </div>
+                    <div class="size-input-group">
+                        <label class="size-label">Height: <span id="heightValue">200</span>px</label>
+                        <input type="range" id="windowHeight" min="100" max="800" value="200" step="10" class="slider">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toggle Options -->
+            <div class="control-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="audioEnabled" checked>
+                    <span>Enable Audio Detection</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="resizableWindow">
+                    <span>Resizable Window</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="mirrorMode">
+                    <span>Mirror Effect</span>
+                </label>
+            </div>
+
+
+            <!-- Audio Source Info -->
+            <div class="control-group">
+                <div class="audio-status">
+                    <span class="status-indicator" id="audioStatus"></span>
+                    <span id="audioStatusText">Waiting for audio...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Zone for Controls -->
+    <div id="interactiveZone" class="interactive-zone">
+        <div id="dragHandle" class="drag-handle" title="Drag to Move">✥</div>
+        <button id="togglePanel" class="toggle-panel-btn" title="Show Settings">⚙️</button>
+    </div>
+
+    <script src="settings-manager.js"></script>
+    <script src="audio-processor.js"></script>
+    <script src="renderer.js"></script>
+</body>
+
+</html>

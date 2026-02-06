@@ -1,0 +1,66 @@
+# =========================
+# Node / NPM / Yarn
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Build outputs
+# =========================
+build/
+dist/
+out/
+release/
+release-builds/
+*.exe
+*.dmg
+*.AppImage
+
+# =========================
+# Electron
+# =========================
+*.asar
+app-builds/
+electron-build/
+.electron/
+
+# =========================
+# React / Vite / CRA
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# OS / Editor junk
+# =========================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Cache / temp
+# =========================
+.cache/
+.tmp/
+.temp/

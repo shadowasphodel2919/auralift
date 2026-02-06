@@ -1,0 +1,39 @@
+{
+  "name": "music-visualizer",
+  "version": "1.0.0",
+  "description": "Desktop music visualizer with transparent background and customization",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "music",
+    "visualizer",
+    "audio",
+    "electron",
+    "desktop"
+  ],
+  "author": "Music Visualizer Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^26.7.0"
+  },
+  "build": {
+    "appId": "com.musicvisualizer.app",
+    "productName": "Music Visualizer",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
